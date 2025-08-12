@@ -1,0 +1,1096 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.6 on win32)" generated="2025-08-11T22:57:46.854517" rpa="false" schemaversion="5">
+<suite id="s1" name="Login Test" source="C:\Users\Rajesh C\PycharmProjects\Guvi_Robot_Framework\SauceDemoRobot\tests\login_test.robot">
+<test id="s1-t1" name="Valid Login Redirects to Product Page" line="13">
+<kw name="Open Login Page" owner="mul">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:57:47.085804" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-08-11T22:57:47.085592" elapsed="1.944361"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-08-11T22:57:49.030351" elapsed="0.035231"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:57:49.228303" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="Home_page_before_log_in.png"&gt;&lt;img src="Home_page_before_log_in.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>Home_page_before_log_in.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-08-11T22:57:49.065976" elapsed="0.162517"/>
+</kw>
+<status status="PASS" start="2025-08-11T22:57:47.084806" elapsed="2.143842"/>
+</kw>
+<kw name="Login With Credentials" owner="mul">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:57:49.229918" level="INFO">Typing text 'standard_user' into text field 'id:user-name'.</msg>
+<arg>id:user-name</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:57:49.229508" elapsed="0.106426"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:57:49.337253" level="INFO">Typing text 'secret_sauce' into text field 'id:password'.</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:57:49.336562" elapsed="0.078850"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:57:49.416103" level="INFO">Clicking button 'id:login-button'.</msg>
+<arg>id:login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:57:49.415868" elapsed="0.097952"/>
+</kw>
+<kw name="Handle Unexpected Alert" owner="mul">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Alert Should Be Present" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:57:49.514815" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<msg time="2025-08-11T22:57:54.643254" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-21.png"&gt;&lt;img src="selenium-screenshot-21.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-08-11T22:57:54.643426" level="FAIL">Alert not found in 5 seconds.</msg>
+<doc>Verifies that an alert is present and by default, accepts it.</doc>
+<status status="FAIL" start="2025-08-11T22:57:49.514699" elapsed="5.131075">Alert not found in 5 seconds.</status>
+</kw>
+<msg time="2025-08-11T22:57:54.645940" level="INFO">${alert_present} = False</msg>
+<var>${alert_present}</var>
+<arg>Alert Should Be Present</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-08-11T22:57:49.514525" elapsed="5.131443"/>
+</kw>
+<if>
+<branch type="IF" condition="${alert_present}">
+<kw name="Get Alert Message">
+<var>${alert_text}</var>
+<status status="NOT RUN" start="2025-08-11T22:57:54.646308" elapsed="0.000030"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Alert detected: ${alert_text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-08-11T22:57:54.646431" elapsed="0.000023"/>
+</kw>
+<kw name="Accept Alert">
+<status status="NOT RUN" start="2025-08-11T22:57:54.646540" elapsed="0.000021"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-11T22:57:54.646627" elapsed="0.000020"/>
+</kw>
+<status status="NOT RUN" start="2025-08-11T22:57:54.646086" elapsed="0.000593"/>
+</branch>
+<status status="PASS" start="2025-08-11T22:57:54.646051" elapsed="0.000665"/>
+</if>
+<status status="PASS" start="2025-08-11T22:57:49.514158" elapsed="5.132614"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:57:54.650967" level="INFO">Page title is 'Swag Labs'.</msg>
+<arg>Swag Labs</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2025-08-11T22:57:54.646847" elapsed="0.004207"/>
+</kw>
+<arg>${VALID_USER}</arg>
+<arg>${VALID_PASS}</arg>
+<status status="PASS" start="2025-08-11T22:57:49.229108" elapsed="5.422029"/>
+</kw>
+<kw name="Handle Unexpected Alert" owner="mul">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Alert Should Be Present" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:57:54.652051" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<msg time="2025-08-11T22:57:59.784200" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-22.png"&gt;&lt;img src="selenium-screenshot-22.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-08-11T22:57:59.784404" level="FAIL">Alert not found in 5 seconds.</msg>
+<doc>Verifies that an alert is present and by default, accepts it.</doc>
+<status status="FAIL" start="2025-08-11T22:57:54.651969" elapsed="5.133798">Alert not found in 5 seconds.</status>
+</kw>
+<msg time="2025-08-11T22:57:59.785985" level="INFO">${alert_present} = False</msg>
+<var>${alert_present}</var>
+<arg>Alert Should Be Present</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-08-11T22:57:54.651807" elapsed="5.134217"/>
+</kw>
+<if>
+<branch type="IF" condition="${alert_present}">
+<kw name="Get Alert Message">
+<var>${alert_text}</var>
+<status status="NOT RUN" start="2025-08-11T22:57:59.786416" elapsed="0.000037"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Alert detected: ${alert_text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-08-11T22:57:59.786588" elapsed="0.000034"/>
+</kw>
+<kw name="Accept Alert">
+<status status="NOT RUN" start="2025-08-11T22:57:59.786742" elapsed="0.000027"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-11T22:57:59.786863" elapsed="0.000027"/>
+</kw>
+<status status="NOT RUN" start="2025-08-11T22:57:59.786180" elapsed="0.000773"/>
+</branch>
+<status status="PASS" start="2025-08-11T22:57:59.786138" elapsed="0.000870"/>
+</if>
+<status status="PASS" start="2025-08-11T22:57:54.651530" elapsed="5.135546"/>
+</kw>
+<kw name="Verify Product Page" owner="mul">
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:57:59.791940" level="INFO">Page title is 'Swag Labs'.</msg>
+<arg>Swag Labs</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2025-08-11T22:57:59.787697" elapsed="0.004389"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:57:59.910038" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="After_successful_log_in.png"&gt;&lt;img src="After_successful_log_in.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>After_successful_log_in.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-08-11T22:57:59.792334" elapsed="0.117846"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:57:59.930829" level="INFO">Element 'xpath://div[@class="inventory_list"]' is displayed.</msg>
+<arg>xpath://div[@class="inventory_list"]</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:57:59.910536" elapsed="0.020467"/>
+</kw>
+<status status="PASS" start="2025-08-11T22:57:59.787400" elapsed="0.143774"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:57:59.935554" level="INFO">Page title is 'Swag Labs'.</msg>
+<arg>Swag Labs</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2025-08-11T22:57:59.931544" elapsed="0.004121"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-08-11T22:57:59.935984" elapsed="2.228592"/>
+</kw>
+<doc>Verifies that a valid login redirects the user to the product page and displays the correct title.</doc>
+<status status="PASS" start="2025-08-11T22:57:47.083845" elapsed="15.081095"/>
+</test>
+<test id="s1-t2" name="Invalid Login Attempt" line="22">
+<kw name="Open Login Page" owner="mul">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:02.166299" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-08-11T22:58:02.166118" elapsed="1.953467"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-08-11T22:58:04.119801" elapsed="0.024858"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:04.303464" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="Home_page_before_log_in.png"&gt;&lt;img src="Home_page_before_log_in.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>Home_page_before_log_in.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-08-11T22:58:04.144920" elapsed="0.158679"/>
+</kw>
+<status status="PASS" start="2025-08-11T22:58:02.165866" elapsed="2.137856"/>
+</kw>
+<kw name="Handle Unexpected Alert" owner="mul">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Alert Should Be Present" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:04.305010" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<msg time="2025-08-11T22:58:09.423286" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-23.png"&gt;&lt;img src="selenium-screenshot-23.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-08-11T22:58:09.423458" level="FAIL">Alert not found in 5 seconds.</msg>
+<doc>Verifies that an alert is present and by default, accepts it.</doc>
+<status status="FAIL" start="2025-08-11T22:58:04.304870" elapsed="5.119917">Alert not found in 5 seconds.</status>
+</kw>
+<msg time="2025-08-11T22:58:09.424956" level="INFO">${alert_present} = False</msg>
+<var>${alert_present}</var>
+<arg>Alert Should Be Present</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-08-11T22:58:04.304626" elapsed="5.120375"/>
+</kw>
+<if>
+<branch type="IF" condition="${alert_present}">
+<kw name="Get Alert Message">
+<var>${alert_text}</var>
+<status status="NOT RUN" start="2025-08-11T22:58:09.425378" elapsed="0.000038"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Alert detected: ${alert_text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:09.425552" elapsed="0.000038"/>
+</kw>
+<kw name="Accept Alert">
+<status status="NOT RUN" start="2025-08-11T22:58:09.425705" elapsed="0.000027"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:09.425821" elapsed="0.000028"/>
+</kw>
+<status status="NOT RUN" start="2025-08-11T22:58:09.425140" elapsed="0.000750"/>
+</branch>
+<status status="PASS" start="2025-08-11T22:58:09.425104" elapsed="0.000833"/>
+</if>
+<status status="PASS" start="2025-08-11T22:58:04.304189" elapsed="5.121813"/>
+</kw>
+<kw name="Verify Error Message On Invalid Login" owner="mul">
+<kw name="Login With Credentials" owner="mul">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:09.427085" level="INFO">Typing text 'fake_user' into text field 'id:user-name'.</msg>
+<arg>id:user-name</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:09.426911" elapsed="0.098395"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:09.526097" level="INFO">Typing text 'fake_pass' into text field 'id:password'.</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:09.525666" elapsed="0.059161"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:09.585258" level="INFO">Clicking button 'id:login-button'.</msg>
+<arg>id:login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:09.585039" elapsed="0.058380"/>
+</kw>
+<kw name="Handle Unexpected Alert" owner="mul">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Alert Should Be Present" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:09.644293" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<msg time="2025-08-11T22:58:14.747477" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-24.png"&gt;&lt;img src="selenium-screenshot-24.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-08-11T22:58:14.747621" level="FAIL">Alert not found in 5 seconds.</msg>
+<doc>Verifies that an alert is present and by default, accepts it.</doc>
+<status status="FAIL" start="2025-08-11T22:58:09.644207" elapsed="5.104378">Alert not found in 5 seconds.</status>
+</kw>
+<msg time="2025-08-11T22:58:14.748713" level="INFO">${alert_present} = False</msg>
+<var>${alert_present}</var>
+<arg>Alert Should Be Present</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-08-11T22:58:09.644066" elapsed="5.104672"/>
+</kw>
+<if>
+<branch type="IF" condition="${alert_present}">
+<kw name="Get Alert Message">
+<var>${alert_text}</var>
+<status status="NOT RUN" start="2025-08-11T22:58:14.749005" elapsed="0.000025"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Alert detected: ${alert_text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:14.749130" elapsed="0.000024"/>
+</kw>
+<kw name="Accept Alert">
+<status status="NOT RUN" start="2025-08-11T22:58:14.749228" elapsed="0.000019"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:14.749309" elapsed="0.000020"/>
+</kw>
+<status status="NOT RUN" start="2025-08-11T22:58:14.748835" elapsed="0.000522"/>
+</branch>
+<status status="PASS" start="2025-08-11T22:58:14.748807" elapsed="0.000582"/>
+</if>
+<status status="PASS" start="2025-08-11T22:58:09.643739" elapsed="5.105695"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:14.753418" level="INFO">Page title is 'Swag Labs'.</msg>
+<arg>Swag Labs</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2025-08-11T22:58:14.749509" elapsed="0.003995"/>
+</kw>
+<arg>${INVALID_USER}</arg>
+<arg>${INVALID_PASS}</arg>
+<status status="PASS" start="2025-08-11T22:58:09.426702" elapsed="5.326885"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:14.768689" level="INFO">Element 'xpath://h3[@data-test="error"]' is displayed.</msg>
+<arg>xpath://h3[@data-test="error"]</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:58:14.753843" elapsed="0.014993"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:14.769325" level="INFO">Verifying element 'xpath://h3[@data-test="error"]' contains exact text 'Epic sadface: Username and password do not match any user in this service'.</msg>
+<arg>xpath://h3[@data-test="error"]</arg>
+<arg>Epic sadface: Username and password do not match any user in this service</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2025-08-11T22:58:14.769082" elapsed="0.014623"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:14.864280" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="Unsuccessful_login_fake_user_fake_pass.png"&gt;&lt;img src="Unsuccessful_login_fake_user_fake_pass.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>Unsuccessful_login_${username}_${password}.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-08-11T22:58:14.783910" elapsed="0.080490"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-08-11T22:58:14.864561" elapsed="2.205177"/>
+</kw>
+<arg>${INVALID_USER}</arg>
+<arg>${INVALID_PASS}</arg>
+<status status="PASS" start="2025-08-11T22:58:09.426327" elapsed="7.643546"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:17.070440" level="INFO">Cannot capture screenshot because no browser is open.</msg>
+<arg>Unsuccessful_login_${INVALID_USER}_${INVALID_PASS}.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-08-11T22:58:17.070186" elapsed="0.000304"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-08-11T22:58:17.070680" elapsed="0.000084"/>
+</kw>
+<doc>Attempts login with invalid credentials and verifies that the correct error message is displayed.</doc>
+<status status="PASS" start="2025-08-11T22:58:02.165405" elapsed="14.905559"/>
+</test>
+<test id="s1-t3" name="Add Single Product to Cart and Validate" line="30">
+<kw name="Open Login Page" owner="mul">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:17.072196" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-08-11T22:58:17.072057" elapsed="1.592228"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-08-11T22:58:18.664581" elapsed="0.030301"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:18.846981" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="Home_page_before_log_in.png"&gt;&lt;img src="Home_page_before_log_in.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>Home_page_before_log_in.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-08-11T22:58:18.695140" elapsed="0.152030"/>
+</kw>
+<status status="PASS" start="2025-08-11T22:58:17.071838" elapsed="1.775497"/>
+</kw>
+<kw name="Login With Credentials" owner="mul">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:18.848479" level="INFO">Typing text 'standard_user' into text field 'id:user-name'.</msg>
+<arg>id:user-name</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:18.848261" elapsed="0.121499"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:18.970423" level="INFO">Typing text 'secret_sauce' into text field 'id:password'.</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:18.970045" elapsed="0.115707"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:19.086289" level="INFO">Clicking button 'id:login-button'.</msg>
+<arg>id:login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:19.086033" elapsed="0.101362"/>
+</kw>
+<kw name="Handle Unexpected Alert" owner="mul">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Alert Should Be Present" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:19.188293" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<msg time="2025-08-11T22:58:24.326658" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-25.png"&gt;&lt;img src="selenium-screenshot-25.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-08-11T22:58:24.326858" level="FAIL">Alert not found in 5 seconds.</msg>
+<doc>Verifies that an alert is present and by default, accepts it.</doc>
+<status status="FAIL" start="2025-08-11T22:58:19.188166" elapsed="5.140183">Alert not found in 5 seconds.</status>
+</kw>
+<msg time="2025-08-11T22:58:24.328563" level="INFO">${alert_present} = False</msg>
+<var>${alert_present}</var>
+<arg>Alert Should Be Present</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-08-11T22:58:19.188009" elapsed="5.140594"/>
+</kw>
+<if>
+<branch type="IF" condition="${alert_present}">
+<kw name="Get Alert Message">
+<var>${alert_text}</var>
+<status status="NOT RUN" start="2025-08-11T22:58:24.329007" elapsed="0.000041"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Alert detected: ${alert_text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:24.329194" elapsed="0.000036"/>
+</kw>
+<kw name="Accept Alert">
+<status status="NOT RUN" start="2025-08-11T22:58:24.329362" elapsed="0.000030"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:24.329497" elapsed="0.000033"/>
+</kw>
+<status status="NOT RUN" start="2025-08-11T22:58:24.328756" elapsed="0.000833"/>
+</branch>
+<status status="PASS" start="2025-08-11T22:58:24.328715" elapsed="0.000934"/>
+</if>
+<status status="PASS" start="2025-08-11T22:58:19.187709" elapsed="5.142019"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:24.333885" level="INFO">Page title is 'Swag Labs'.</msg>
+<arg>Swag Labs</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2025-08-11T22:58:24.329873" elapsed="0.004092"/>
+</kw>
+<arg>${VALID_USER}</arg>
+<arg>${VALID_PASS}</arg>
+<status status="PASS" start="2025-08-11T22:58:18.847817" elapsed="5.486226"/>
+</kw>
+<kw name="Handle Unexpected Alert" owner="mul">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Alert Should Be Present" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:24.334832" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<msg time="2025-08-11T22:58:29.457798" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-26.png"&gt;&lt;img src="selenium-screenshot-26.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-08-11T22:58:29.458003" level="FAIL">Alert not found in 5 seconds.</msg>
+<doc>Verifies that an alert is present and by default, accepts it.</doc>
+<status status="FAIL" start="2025-08-11T22:58:24.334756" elapsed="5.124309">Alert not found in 5 seconds.</status>
+</kw>
+<msg time="2025-08-11T22:58:29.459225" level="INFO">${alert_present} = False</msg>
+<var>${alert_present}</var>
+<arg>Alert Should Be Present</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-08-11T22:58:24.334631" elapsed="5.124623"/>
+</kw>
+<if>
+<branch type="IF" condition="${alert_present}">
+<kw name="Get Alert Message">
+<var>${alert_text}</var>
+<status status="NOT RUN" start="2025-08-11T22:58:29.459546" elapsed="0.000036"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Alert detected: ${alert_text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:29.459703" elapsed="0.000037"/>
+</kw>
+<kw name="Accept Alert">
+<status status="NOT RUN" start="2025-08-11T22:58:29.459841" elapsed="0.000037"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:29.459999" elapsed="0.000041"/>
+</kw>
+<status status="NOT RUN" start="2025-08-11T22:58:29.459355" elapsed="0.000748"/>
+</branch>
+<status status="PASS" start="2025-08-11T22:58:29.459327" elapsed="0.000838"/>
+</if>
+<status status="PASS" start="2025-08-11T22:58:24.334372" elapsed="5.125910"/>
+</kw>
+<kw name="Add Product To Cart" owner="mul">
+<kw name="Handle Unexpected Alert" owner="mul">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Alert Should Be Present" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:29.461463" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<msg time="2025-08-11T22:58:34.595422" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-27.png"&gt;&lt;img src="selenium-screenshot-27.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-08-11T22:58:34.595606" level="FAIL">Alert not found in 5 seconds.</msg>
+<doc>Verifies that an alert is present and by default, accepts it.</doc>
+<status status="FAIL" start="2025-08-11T22:58:29.461354" elapsed="5.136072">Alert not found in 5 seconds.</status>
+</kw>
+<msg time="2025-08-11T22:58:34.597659" level="INFO">${alert_present} = False</msg>
+<var>${alert_present}</var>
+<arg>Alert Should Be Present</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-08-11T22:58:29.461218" elapsed="5.136547"/>
+</kw>
+<if>
+<branch type="IF" condition="${alert_present}">
+<kw name="Get Alert Message">
+<var>${alert_text}</var>
+<status status="NOT RUN" start="2025-08-11T22:58:34.598165" elapsed="0.000038"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Alert detected: ${alert_text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:34.598345" elapsed="0.000035"/>
+</kw>
+<kw name="Accept Alert">
+<status status="NOT RUN" start="2025-08-11T22:58:34.598519" elapsed="0.000031"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:34.598651" elapsed="0.000031"/>
+</kw>
+<status status="NOT RUN" start="2025-08-11T22:58:34.597918" elapsed="0.000808"/>
+</branch>
+<status status="PASS" start="2025-08-11T22:58:34.597878" elapsed="0.000897"/>
+</if>
+<status status="PASS" start="2025-08-11T22:58:29.460951" elapsed="5.137896"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:34.602852" level="INFO">Page title is 'Swag Labs'.</msg>
+<arg>Swag Labs</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2025-08-11T22:58:34.598959" elapsed="0.003994"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:34.603344" level="INFO">Clicking button 'xpath://button[@id='add-to-cart-sauce-labs-backpack']'.</msg>
+<arg>xpath://button[@id='add-to-cart-sauce-labs-backpack']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:34.603120" elapsed="0.072034"/>
+</kw>
+<kw name="Click Link" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:34.675662" level="INFO">Clicking link 'xpath://a[@class='shopping_cart_link']'.</msg>
+<arg>xpath://a[@class='shopping_cart_link']</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:34.675399" elapsed="0.068516"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:34.863947" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="cart_page_attempt.png"&gt;&lt;img src="cart_page_attempt.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>cart_page_attempt.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-08-11T22:58:34.744176" elapsed="0.119883"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>xpath=//span[@class='title']</arg>
+<arg>timeout=20s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-08-11T22:58:34.864246" elapsed="0.008746"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:34.881335" level="INFO">Current page contains element 'xpath=//span[@class='title' and normalize-space()='Your Cart']'.</msg>
+<arg>xpath=//span[@class='title' and normalize-space()='Your Cart']</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2025-08-11T22:58:34.873187" elapsed="0.008255"/>
+</kw>
+<status status="PASS" start="2025-08-11T22:58:29.460622" elapsed="5.420917"/>
+</kw>
+<kw name="Validate Product And Quantity In Cart" owner="mul">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-11T22:58:34.882380" level="INFO">${product_locator} = xpath://div[@data-test='inventory-item-name' and normalize-space()='Sauce Labs Backpack']</msg>
+<var>${product_locator}</var>
+<arg>xpath://div[@data-test='inventory-item-name' and normalize-space()='${product_name}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-11T22:58:34.882198" elapsed="0.000209"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${product_locator}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:58:34.882508" elapsed="0.015512"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:34.909528" level="INFO">Element 'xpath://div[@data-test='inventory-item-name' and normalize-space()='Sauce Labs Backpack']' is displayed.</msg>
+<arg>${product_locator}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:58:34.898221" elapsed="0.011417"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-11T22:58:34.910051" level="INFO">${quantity_locator} = xpath://div[@data-test='item-quantity' and normalize-space()='1']</msg>
+<var>${quantity_locator}</var>
+<arg>xpath://div[@data-test='item-quantity' and normalize-space()='${expected_quantity}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-11T22:58:34.909806" elapsed="0.000273"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${quantity_locator}</arg>
+<arg>timeout=30s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:58:34.910188" elapsed="0.013651"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:34.935813" level="INFO">Element 'xpath://div[@data-test='item-quantity' and normalize-space()='1']' is displayed.</msg>
+<arg>${quantity_locator}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:58:34.924187" elapsed="0.011773"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-11T22:58:34.936485" level="INFO">'Sauce Labs Backpack' with quantity '1' is present in cart.</msg>
+<arg>'${product_name}' with quantity '${expected_quantity}' is present in cart.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-11T22:58:34.936198" elapsed="0.000343"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:35.029948" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="cart_validation_Sauce%20Labs%20Backpack.png"&gt;&lt;img src="cart_validation_Sauce%20Labs%20Backpack.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>cart_validation_${product_name}.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-08-11T22:58:34.936682" elapsed="0.093386"/>
+</kw>
+<arg>Sauce Labs Backpack</arg>
+<arg>1</arg>
+<status status="PASS" start="2025-08-11T22:58:34.881885" elapsed="0.148302"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:35.123436" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="checkout_summary_validation_for_single_product_to_the_cart.png"&gt;&lt;img src="checkout_summary_validation_for_single_product_to_the_cart.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>checkout_summary_validation_for_single_product_to_the_cart.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-08-11T22:58:35.030476" elapsed="0.093071"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-08-11T22:58:35.123871" elapsed="2.250389"/>
+</kw>
+<doc>Logs in, adds a single product to the cart using its ID, and verifies that the product appears in the cart.</doc>
+<status status="PASS" start="2025-08-11T22:58:17.071419" elapsed="20.303202"/>
+</test>
+<test id="s1-t4" name="Add Multiple Products and Validate Checkout Summary" line="42">
+<kw name="Open Login Page" owner="mul">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:37.375988" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-08-11T22:58:37.375824" elapsed="1.609121"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-08-11T22:58:38.985261" elapsed="0.032159"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:39.173583" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="Home_page_before_log_in.png"&gt;&lt;img src="Home_page_before_log_in.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>Home_page_before_log_in.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-08-11T22:58:39.017667" elapsed="0.156090"/>
+</kw>
+<status status="PASS" start="2025-08-11T22:58:37.375595" elapsed="1.798342"/>
+</kw>
+<kw name="Login With Credentials" owner="mul">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:39.174931" level="INFO">Typing text 'standard_user' into text field 'id:user-name'.</msg>
+<arg>id:user-name</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:39.174724" elapsed="0.111452"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:39.286686" level="INFO">Typing text 'secret_sauce' into text field 'id:password'.</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:39.286402" elapsed="0.078486"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:39.365449" level="INFO">Clicking button 'id:login-button'.</msg>
+<arg>id:login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:39.365174" elapsed="0.098410"/>
+</kw>
+<kw name="Handle Unexpected Alert" owner="mul">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Alert Should Be Present" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:39.464658" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<msg time="2025-08-11T22:58:44.598250" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-28.png"&gt;&lt;img src="selenium-screenshot-28.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-08-11T22:58:44.598418" level="FAIL">Alert not found in 5 seconds.</msg>
+<doc>Verifies that an alert is present and by default, accepts it.</doc>
+<status status="FAIL" start="2025-08-11T22:58:39.464524" elapsed="5.135564">Alert not found in 5 seconds.</status>
+</kw>
+<msg time="2025-08-11T22:58:44.600229" level="INFO">${alert_present} = False</msg>
+<var>${alert_present}</var>
+<arg>Alert Should Be Present</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-08-11T22:58:39.464327" elapsed="5.135929"/>
+</kw>
+<if>
+<branch type="IF" condition="${alert_present}">
+<kw name="Get Alert Message">
+<var>${alert_text}</var>
+<status status="NOT RUN" start="2025-08-11T22:58:44.600552" elapsed="0.000029"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Alert detected: ${alert_text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:44.600677" elapsed="0.000024"/>
+</kw>
+<kw name="Accept Alert">
+<status status="NOT RUN" start="2025-08-11T22:58:44.600785" elapsed="0.000020"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:44.600873" elapsed="0.000019"/>
+</kw>
+<status status="NOT RUN" start="2025-08-11T22:58:44.600357" elapsed="0.000564"/>
+</branch>
+<status status="PASS" start="2025-08-11T22:58:44.600329" elapsed="0.000628"/>
+</if>
+<status status="PASS" start="2025-08-11T22:58:39.463956" elapsed="5.137050"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:44.604950" level="INFO">Page title is 'Swag Labs'.</msg>
+<arg>Swag Labs</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2025-08-11T22:58:44.601078" elapsed="0.004000"/>
+</kw>
+<arg>${VALID_USER}</arg>
+<arg>${VALID_PASS}</arg>
+<status status="PASS" start="2025-08-11T22:58:39.174357" elapsed="5.430857"/>
+</kw>
+<kw name="Handle Unexpected Alert" owner="mul">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Alert Should Be Present" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:44.606049" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<msg time="2025-08-11T22:58:49.745293" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-29.png"&gt;&lt;img src="selenium-screenshot-29.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-08-11T22:58:49.745465" level="FAIL">Alert not found in 5 seconds.</msg>
+<doc>Verifies that an alert is present and by default, accepts it.</doc>
+<status status="FAIL" start="2025-08-11T22:58:44.605969" elapsed="5.140862">Alert not found in 5 seconds.</status>
+</kw>
+<msg time="2025-08-11T22:58:49.747046" level="INFO">${alert_present} = False</msg>
+<var>${alert_present}</var>
+<arg>Alert Should Be Present</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-08-11T22:58:44.605847" elapsed="5.141231"/>
+</kw>
+<if>
+<branch type="IF" condition="${alert_present}">
+<kw name="Get Alert Message">
+<var>${alert_text}</var>
+<status status="NOT RUN" start="2025-08-11T22:58:49.747388" elapsed="0.000030"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Alert detected: ${alert_text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:49.747519" elapsed="0.000026"/>
+</kw>
+<kw name="Accept Alert">
+<status status="NOT RUN" start="2025-08-11T22:58:49.747649" elapsed="0.000024"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:49.747747" elapsed="0.000023"/>
+</kw>
+<status status="NOT RUN" start="2025-08-11T22:58:49.747191" elapsed="0.000614"/>
+</branch>
+<status status="PASS" start="2025-08-11T22:58:49.747159" elapsed="0.000688"/>
+</if>
+<status status="PASS" start="2025-08-11T22:58:44.605599" elapsed="5.142301"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:49.751517" level="INFO">Page title is 'Swag Labs'.</msg>
+<arg>Swag Labs</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2025-08-11T22:58:49.748114" elapsed="0.003466"/>
+</kw>
+<kw name="Add Products To Cart" owner="mul">
+<kw name="Handle Unexpected Alert" owner="mul">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Alert Should Be Present" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:49.752570" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<msg time="2025-08-11T22:58:54.878174" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-30.png"&gt;&lt;img src="selenium-screenshot-30.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-08-11T22:58:54.878325" level="FAIL">Alert not found in 5 seconds.</msg>
+<doc>Verifies that an alert is present and by default, accepts it.</doc>
+<status status="FAIL" start="2025-08-11T22:58:49.752496" elapsed="5.126897">Alert not found in 5 seconds.</status>
+</kw>
+<msg time="2025-08-11T22:58:54.879554" level="INFO">${alert_present} = False</msg>
+<var>${alert_present}</var>
+<arg>Alert Should Be Present</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-08-11T22:58:49.752378" elapsed="5.127203"/>
+</kw>
+<if>
+<branch type="IF" condition="${alert_present}">
+<kw name="Get Alert Message">
+<var>${alert_text}</var>
+<status status="NOT RUN" start="2025-08-11T22:58:54.879887" elapsed="0.000027"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Alert detected: ${alert_text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:54.880005" elapsed="0.000023"/>
+</kw>
+<kw name="Accept Alert">
+<status status="NOT RUN" start="2025-08-11T22:58:54.880116" elapsed="0.000021"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-11T22:58:54.880202" elapsed="0.000020"/>
+</kw>
+<status status="NOT RUN" start="2025-08-11T22:58:54.879693" elapsed="0.000560"/>
+</branch>
+<status status="PASS" start="2025-08-11T22:58:54.879661" elapsed="0.000627"/>
+</if>
+<status status="PASS" start="2025-08-11T22:58:49.752198" elapsed="5.128137"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:54.884044" level="INFO">Page title is 'Swag Labs'.</msg>
+<arg>Swag Labs</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2025-08-11T22:58:54.880413" elapsed="0.003713"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:54.884443" level="INFO">Clicking button 'xpath://button[@id='add-to-cart-sauce-labs-backpack']'.</msg>
+<arg>xpath://button[@id='add-to-cart-sauce-labs-backpack']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:54.884258" elapsed="0.063119"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:54.947900" level="INFO">Clicking button 'xpath://button[@id='add-to-cart-sauce-labs-bike-light']'.</msg>
+<arg>xpath://button[@id='add-to-cart-sauce-labs-bike-light']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:54.947612" elapsed="0.087675"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:55.035715" level="INFO">Clicking button 'xpath=//button[@data-test='add-to-cart-sauce-labs-bolt-t-shirt']'.</msg>
+<arg>xpath=//button[@data-test='add-to-cart-sauce-labs-bolt-t-shirt']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:55.035493" elapsed="0.077171"/>
+</kw>
+<kw name="Click Link" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:58:55.113322" level="INFO">Clicking link 'xpath://a[@data-test='shopping-cart-link']'.</msg>
+<arg>xpath://a[@data-test='shopping-cart-link']</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:58:55.112956" elapsed="0.082493"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-08-11T22:59:00.196064" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-08-11T22:58:55.195667" elapsed="5.000598"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>xpath=//span[@class='title']</arg>
+<arg>timeout=20s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.196575" elapsed="0.009103"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.213318" level="INFO">Current page contains element 'xpath=//span[@class='title' and normalize-space()='Your Cart']'.</msg>
+<arg>xpath=//span[@class='title' and normalize-space()='Your Cart']</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.205898" elapsed="0.007511"/>
+</kw>
+<status status="PASS" start="2025-08-11T22:58:49.751900" elapsed="10.461613"/>
+</kw>
+<kw name="Validate Products In Checkout Summary" owner="mul">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-11T22:59:00.214404" level="INFO">${product_locator} = xpath://div[@class='inventory_item_name' and normalize-space()='Sauce Labs Backpack']</msg>
+<var>${product_locator}</var>
+<arg>xpath://div[@class='inventory_item_name' and normalize-space()='${product_name}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.214214" elapsed="0.000236"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${product_locator}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.214603" elapsed="0.014502"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.238535" level="INFO">Element 'xpath://div[@class='inventory_item_name' and normalize-space()='Sauce Labs Backpack']' is displayed.</msg>
+<arg>${product_locator}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.229323" elapsed="0.009310"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-11T22:59:00.239046" level="INFO">${quantity_locator} = xpath://div[@data-test='item-quantity' and normalize-space()='1']</msg>
+<var>${quantity_locator}</var>
+<arg>xpath://div[@data-test='item-quantity' and normalize-space()='${expected_quantity}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.238794" elapsed="0.000421"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${quantity_locator}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.239348" elapsed="0.011848"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.261403" level="INFO">Element 'xpath://div[@data-test='item-quantity' and normalize-space()='1']' is displayed.</msg>
+<arg>${quantity_locator}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.251444" elapsed="0.010074"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.262032" level="INFO">Verifying element 'xpath://div[@data-test='item-quantity' and normalize-space()='1']' contains exact text '1'.</msg>
+<arg>${quantity_locator}</arg>
+<arg>${expected_quantity}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.261726" elapsed="0.013892"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-11T22:59:00.276084" level="INFO">'Sauce Labs Backpack' with quantity 1 is present in checkout summary</msg>
+<arg>'${product_name}' with quantity 1 is present in checkout summary</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.275846" elapsed="0.000298"/>
+</kw>
+<arg>Sauce Labs Backpack</arg>
+<arg>1</arg>
+<status status="PASS" start="2025-08-11T22:59:00.213887" elapsed="0.062345"/>
+</kw>
+<kw name="Validate Products In Checkout Summary" owner="mul">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-11T22:59:00.277091" level="INFO">${product_locator} = xpath://div[@class='inventory_item_name' and normalize-space()='Sauce Labs Bike Light']</msg>
+<var>${product_locator}</var>
+<arg>xpath://div[@class='inventory_item_name' and normalize-space()='${product_name}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.276905" elapsed="0.000216"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${product_locator}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.277252" elapsed="0.011665"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.298370" level="INFO">Element 'xpath://div[@class='inventory_item_name' and normalize-space()='Sauce Labs Bike Light']' is displayed.</msg>
+<arg>${product_locator}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.289109" elapsed="0.009380"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-11T22:59:00.298956" level="INFO">${quantity_locator} = xpath://div[@data-test='item-quantity' and normalize-space()='1']</msg>
+<var>${quantity_locator}</var>
+<arg>xpath://div[@data-test='item-quantity' and normalize-space()='${expected_quantity}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.298678" elapsed="0.000311"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${quantity_locator}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.299106" elapsed="0.009290"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.334525" level="INFO">Element 'xpath://div[@data-test='item-quantity' and normalize-space()='1']' is displayed.</msg>
+<arg>${quantity_locator}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.308564" elapsed="0.026060"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.335034" level="INFO">Verifying element 'xpath://div[@data-test='item-quantity' and normalize-space()='1']' contains exact text '1'.</msg>
+<arg>${quantity_locator}</arg>
+<arg>${expected_quantity}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.334792" elapsed="0.011277"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-11T22:59:00.346497" level="INFO">'Sauce Labs Bike Light' with quantity 1 is present in checkout summary</msg>
+<arg>'${product_name}' with quantity 1 is present in checkout summary</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.346302" elapsed="0.000236"/>
+</kw>
+<arg>Sauce Labs Bike Light</arg>
+<arg>1</arg>
+<status status="PASS" start="2025-08-11T22:59:00.276599" elapsed="0.070001"/>
+</kw>
+<kw name="Validate Products In Checkout Summary" owner="mul">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-11T22:59:00.347276" level="INFO">${product_locator} = xpath://div[@class='inventory_item_name' and normalize-space()='Sauce Labs Bolt T-Shirt']</msg>
+<var>${product_locator}</var>
+<arg>xpath://div[@class='inventory_item_name' and normalize-space()='${product_name}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.347131" elapsed="0.000168"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${product_locator}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.347385" elapsed="0.012798"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.369588" level="INFO">Element 'xpath://div[@class='inventory_item_name' and normalize-space()='Sauce Labs Bolt T-Shirt']' is displayed.</msg>
+<arg>${product_locator}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.360402" elapsed="0.009283"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-11T22:59:00.370051" level="INFO">${quantity_locator} = xpath://div[@data-test='item-quantity' and normalize-space()='1']</msg>
+<var>${quantity_locator}</var>
+<arg>xpath://div[@data-test='item-quantity' and normalize-space()='${expected_quantity}']</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.369842" elapsed="0.000232"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${quantity_locator}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.370193" elapsed="0.009703"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.389739" level="INFO">Element 'xpath://div[@data-test='item-quantity' and normalize-space()='1']' is displayed.</msg>
+<arg>${quantity_locator}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.380097" elapsed="0.009765"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.390344" level="INFO">Verifying element 'xpath://div[@data-test='item-quantity' and normalize-space()='1']' contains exact text '1'.</msg>
+<arg>${quantity_locator}</arg>
+<arg>${expected_quantity}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.390061" elapsed="0.010364"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-11T22:59:00.400925" level="INFO">'Sauce Labs Bolt T-Shirt' with quantity 1 is present in checkout summary</msg>
+<arg>'${product_name}' with quantity 1 is present in checkout summary</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.400722" elapsed="0.000280"/>
+</kw>
+<arg>Sauce Labs Bolt T-Shirt</arg>
+<arg>1</arg>
+<status status="PASS" start="2025-08-11T22:59:00.346907" elapsed="0.054174"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.401469" level="INFO">Clicking button 'xpath://button[@data-test='checkout']'.</msg>
+<arg>xpath://button[@data-test='checkout']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.401321" elapsed="0.061651"/>
+</kw>
+<kw name="Fill Checkout Information" owner="mul">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.464519" level="INFO">Typing text '['firstnameuser1']' into text field 'xpath=//input[@id='first-name']'.</msg>
+<arg>xpath=//input[@id='first-name']</arg>
+<arg>${first_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.464159" elapsed="0.084903"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.549550" level="INFO">Typing text '['lastnameuser1']' into text field 'xpath=//input[@id='last-name']'.</msg>
+<arg>xpath=//input[@id='last-name']</arg>
+<arg>${last_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.549274" elapsed="0.069131"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.618941" level="INFO">Typing text '600100' into text field 'xpath=//input[@id='postal-code']'.</msg>
+<arg>xpath=//input[@id='postal-code']</arg>
+<arg>${postal_code}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.618639" elapsed="0.060631"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.679697" level="INFO">Clicking button 'xpath=//input[@id='continue']'.</msg>
+<arg>xpath=//input[@id='continue']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.679487" elapsed="0.059709"/>
+</kw>
+<arg>${first_name}</arg>
+<arg>${last_name}</arg>
+<arg>${postal_code}</arg>
+<status status="PASS" start="2025-08-11T22:59:00.463603" elapsed="0.275829"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.740183" level="INFO">Clicking button 'xpath://button[@id='finish']'.</msg>
+<arg>xpath://button[@id='finish']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.739881" elapsed="0.062389"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-08-11T22:59:00.898719" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="checkout_summary_validation_for_multiple_products_to_the_cart.png"&gt;&lt;img src="checkout_summary_validation_for_multiple_products_to_the_cart.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>checkout_summary_validation_for_multiple_products_to_the_cart.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.802629" elapsed="0.096218"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-08-11T22:59:00.899142" elapsed="2.216128"/>
+</kw>
+<doc>Logs in, adds multiple products to cart, proceeds to checkout, and verifies items and quantities.</doc>
+<status status="PASS" start="2025-08-11T22:58:37.375120" elapsed="25.740461"/>
+</test>
+<doc>This suite validates core functionalities of the SauceDemo app:
+- Login with valid and invalid credentials
+- Adding single and multiple products to cart
+- Verifying cart and checkout summaries
+- Screenshots captured for visual traceability</doc>
+<status status="PASS" start="2025-08-11T22:57:46.856176" elapsed="76.260079"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Login Test" id="s1" pass="4" fail="0" skip="0">Login Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
